@@ -427,7 +427,7 @@ new #[Layout('layouts::demo1.base')] class extends Component {
                                     </div>
                                     <div class="kt-form-item lg:col-span-2">
                                         <label class="kt-form-label">Deskripsi</label>
-                                        <textarea class="kt-input w-full min-h-[80px]" wire:model="category_description" rows="2"></textarea>
+                                        <textarea class="kt-textarea w-full min-h-[80px]" wire:model="category_description" rows="2"></textarea>
                                         @error('category_description') <div class="kt-form-message">{{ $message }}</div> @enderror
                                     </div>
                                     <div class="kt-form-item">

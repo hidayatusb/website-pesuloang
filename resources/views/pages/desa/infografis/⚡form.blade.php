@@ -147,7 +147,7 @@ new #[Layout('layouts::demo1.base')] class extends Component {
                                 <img src="{{ $this->previewUrl($current_image_path) }}" alt="Infografis"
                                     class="max-h-96 w-full max-w-md rounded-lg object-contain bg-gray-50" />
                             @endif
-                            <input type="file" wire:model="image" accept="image/*" class="text-sm" />
+                            <input type="file" wire:model="image" accept="image/*" class="text-sm kt-input" />
                             <p class="text-xs text-muted-foreground">PNG/JPG, maks. 10MB. Disarankan format potret atau persegi agar mudah dibaca.</p>
                         </div>
                         @error('image') <div class="kt-form-message">{{ $message }}</div> @enderror

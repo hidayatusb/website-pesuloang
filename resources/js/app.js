@@ -125,11 +125,31 @@ function syncShellSidebarAfterNavigate() {
     syncSidebarCollapsedToStorage();
 }
 
+function reinitSelects() {
+    if (typeof KTSelect !== 'undefined' && typeof KTSelect.init === 'function') {
+        try {
+            KTSelect.init();
+            return;
+        } catch (error) {
+            console.warn('KTSelect reinitialization failed:', error);
+        }
+    }
+
+    if (typeof KTComponents !== 'undefined' && typeof KTComponents.init === 'function') {
+        try {
+            KTComponents.init();
+        } catch (error) {
+            console.warn('KTComponents reinitialization failed:', error);
+        }
+    }
+}
+
 function reinitMetronicShell() {
     reinitDrawers();
     initKTMenu();
     reinitModals();
     reinitDropdowns();
+    reinitSelects();
     reinitDatatables();
     reinitScrollable();
     reinitThemeSwitch();
@@ -178,7 +198,8 @@ document.addEventListener('DOMContentLoaded', function() {
             console.warn('KTComponents initialization failed:', error);
         }
     }
-    // KTDropdown.init() alone does not run KTModal; always wire modal instances + toggles.
+    // KTDropdown.init() alone does not run KTSelect/KTModal.
+    reinitSelects();
     reinitModals();
     initDatatables();
     initSidebarCollapsePersistence();
@@ -287,7 +308,59 @@ function reinitModals() {
     }
 }
 
+function getSidebarScrollEl() {
+    return document.getElementById('sidebar_scrollable');
+}
+
+function rememberSidebarScroll() {
+    const sidebarScroll = getSidebarScrollEl();
+    if (!sidebarScroll) {
+        return;
+    }
+
+    window.__sidebarScrollTop = sidebarScroll.scrollTop;
+    try {
+        localStorage.setItem('sidebar_scrollablest', String(sidebarScroll.scrollTop));
+    } catch (error) {
+        // Ignore storage failures (private mode, etc).
+    }
+}
+
+function restoreSidebarScroll() {
+    const sidebarScroll = getSidebarScrollEl();
+    if (!sidebarScroll) {
+        return;
+    }
+
+    let scrollTop = window.__sidebarScrollTop;
+    if (typeof scrollTop !== 'number') {
+        try {
+            const stored = localStorage.getItem('sidebar_scrollablest');
+            scrollTop = stored ? parseInt(stored, 10) : 0;
+        } catch (error) {
+            scrollTop = 0;
+        }
+    }
+
+    if (!Number.isFinite(scrollTop) || scrollTop < 0) {
+        return;
+    }
+
+    const apply = () => {
+        sidebarScroll.scrollTop = scrollTop;
+    };
+
+    apply();
+    requestAnimationFrame(apply);
+    setTimeout(apply, 0);
+    setTimeout(apply, 50);
+    setTimeout(apply, 150);
+    setTimeout(apply, 300);
+}
+
 function reinitScrollable() {
+    rememberSidebarScroll();
+
     if (typeof KTScrollable !== 'undefined' && typeof KTScrollable.init === 'function') {
         try {
             KTScrollable.init();
@@ -295,6 +368,8 @@ function reinitScrollable() {
             console.warn('KTScrollable reinitialization failed:', error);
         }
     }
+
+    restoreSidebarScroll();
 }
 
 function reinitDropdowns() {
@@ -389,25 +464,36 @@ document.addEventListener('livewire:init', () => {
     });
 });
 
+document.addEventListener('livewire:navigate', () => {
+    rememberSidebarScroll();
+});
+
 document.addEventListener('livewire:navigated', () => {
     syncShellSidebarAfterNavigate();
+    restoreSidebarScroll();
     requestAnimationFrame(function() {
         applySidebarCollapsedFromStorage();
+        restoreSidebarScroll();
     });
     setTimeout(function() {
         reinitMetronicShell();
+        restoreSidebarScroll();
         setTimeout(function() {
             reinitDropdowns();
+            reinitSelects();
             reinitDrawers();
             reinitDatatables();
+            restoreSidebarScroll();
         }, 150);
         setTimeout(function() {
             initKTMenu();
+            restoreSidebarScroll();
         }, 100);
         setTimeout(function() {
             reinitDrawers();
             reinitDatatables();
             ensureDrawerInstancesForToggles();
+            restoreSidebarScroll();
         }, 300);
     }, 50);
 });
@@ -420,5 +506,6 @@ window.MetronicCore = {
     reinitModals,
     initModals: reinitModals,
     initDatatables,
-    reinitDatatables
+    reinitDatatables,
+    reinitSelects
 };

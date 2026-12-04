@@ -14,8 +14,9 @@
     <!-- Main -->
     <div class="flex grow">
 
-        <livewire:demo1.sidebar />
-
+        @persist('sidebar')
+            <livewire:demo1.sidebar />
+        @endpersist
 
         <!-- Wrapper -->
         <div class="kt-wrapper flex grow flex-col">
@@ -38,8 +39,32 @@
 
     <livewire:toast />
     <script>
+        function syncSidebarActiveMenu() {
+            const normalize = (path) => {
+                if (!path) return '/';
+                const cleaned = path.replace(/\/+$/, '');
+                return cleaned === '' ? '/' : cleaned;
+            };
+
+            const currentPath = normalize(window.location.pathname);
+
+            document.querySelectorAll('#sidebar_menu a.kt-menu-link').forEach((link) => {
+                const item = link.closest('.kt-menu-item');
+                if (!item || !item.querySelector(':scope > a.kt-menu-link')) return;
+
+                const href = normalize(new URL(link.getAttribute('href'), window.location.origin).pathname);
+                const isDashboard = href === '/dashboard';
+                const isActive = isDashboard
+                    ? currentPath === href
+                    : currentPath === href || currentPath.startsWith(`${href}/`);
+
+                item.classList.toggle('active', isActive);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', syncSidebarActiveMenu);
         document.addEventListener('livewire:navigated', () => {
-            KTComponents.init();
+            syncSidebarActiveMenu();
 
             setTimeout(() => {
                 window.RichEditor?.initAll();

@@ -124,7 +124,7 @@ new #[Layout('layouts::demo1.base')] class extends Component {
                                     <span>File baru: {{ $file->getClientOriginalName() }}</span>
                                 </div>
                             @endif
-                            <input type="file" wire:model="file" accept=".pdf,image/*" class="text-sm" />
+                            <input type="file" wire:model="file" accept=".pdf,image/*" class="text-sm kt-input" />
                             <p class="text-xs text-muted-foreground">PDF, JPG, PNG, atau WebP. Maksimal 20MB.</p>
                             <div wire:loading wire:target="file" class="text-xs text-muted-foreground">Mengunggah file...</div>
                         </div>

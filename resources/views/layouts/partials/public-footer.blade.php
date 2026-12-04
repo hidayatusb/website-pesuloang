@@ -28,18 +28,19 @@
                     <li><a href="{{ route('statistika.index') }}" class="transition hover:text-desa-600">Statistika</a></li>
                     <li><a href="{{ route('umkm.index') }}" class="transition hover:text-desa-600">UMKM Desa</a></li>
                     <li><a href="{{ route('layanan.index') }}" class="transition hover:text-desa-600">Layanan</a></li>
+                    <li><a href="{{ route('persuratan.index') }}" class="transition hover:text-desa-600">Persuratan</a></li>
                     <li><a href="{{ $nav('#galeri') }}" class="transition hover:text-desa-600">Galeri</a></li>
                     <li><a href="{{ $nav('#kontak') }}" class="transition hover:text-desa-600">Kontak</a></li>
                 </ul>
             </div>
 
             <div>
-                <h4 class="mb-4 font-bold text-gray-900">Layanan</h4>
+                <h4 class="mb-4 font-bold text-gray-900">Persuratan</h4>
                 <ul class="space-y-2 text-sm text-gray-500">
-                    <li><a href="{{ route('layanan.show', 'surat-pengantar') }}" class="transition hover:text-desa-600">Surat Pengantar</a></li>
-                    <li><a href="{{ route('layanan.show', 'surat-keterangan-domisili') }}" class="transition hover:text-desa-600">Surat Keterangan</a></li>
-                    <li><a href="{{ route('layanan.show', 'permohonan-bantuan-sosial') }}" class="transition hover:text-desa-600">Permohonan</a></li>
-                    <li><a href="{{ route('layanan.show', 'pengaduan-aspirasi-warga') }}" class="transition hover:text-desa-600">Pengaduan</a></li>
+                    <li><a href="{{ route('persuratan.index') }}" class="transition hover:text-desa-600">Ajukan Surat</a></li>
+                    <li><a href="{{ route('persuratan.track') }}" class="transition hover:text-desa-600">Cek Status (No. HP)</a></li>
+                    <li><a href="{{ route('layanan.index') }}" class="transition hover:text-desa-600">Layanan Desa</a></li>
+                    <li><a href="{{ route('dokumen.index') }}" class="transition hover:text-desa-600">Dokumen Desa</a></li>
                 </ul>
             </div>
 

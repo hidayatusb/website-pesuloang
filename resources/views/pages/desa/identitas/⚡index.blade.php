@@ -285,7 +285,7 @@ new #[Layout('layouts::demo1.base')] class extends Component {
                             @elseif ($this->previewUrl($current_about_image_path))
                                 <img src="{{ $this->previewUrl($current_about_image_path) }}" alt="Gambar profil" class="max-h-40 w-full rounded-lg object-cover" />
                             @endif
-                            <input type="file" wire:model="about_image" accept="image/*" class="text-sm" />
+                            <input type="file" wire:model="about_image" accept="image/*" class="text-sm kt-input" />
                             <p class="text-xs text-muted-foreground">PNG/JPG, maks. 5MB.</p>
                         </div>
                         @error('about_image') <div class="kt-form-message">{{ $message }}</div> @enderror

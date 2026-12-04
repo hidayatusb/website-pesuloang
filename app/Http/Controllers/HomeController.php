@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\LetterTemplate;
 use App\Models\VillageIdentity;
 use App\Models\VillageOfficial;
 use App\Models\VillagePost;
@@ -19,6 +20,7 @@ class HomeController extends Controller
             'latestPosts' => VillagePost::query()->with('author')->latestPublished()->limit(3)->get(),
             'featuredUmkms' => VillageUmkm::query()->featured()->limit(3)->get(),
             'featuredServices' => VillageService::query()->featured()->limit(4)->get(),
+            'letterTemplates' => LetterTemplate::query()->availableForPublic()->limit(4)->get(),
             'officials' => VillageOfficial::query()->active()->get(),
         ]);
     }

@@ -23,145 +23,40 @@
             </i>
         </button>
     </div>
-    <div class="kt-sidebar-content flex grow shrink-0 py-5 pe-2" id="sidebar_content">
-        <div class="kt-scrollable-y-hover grow shrink-0 flex ps-2 lg:ps-5 pe-1 lg:pe-3" data-kt-scrollable="true"
-            data-kt-scrollable-dependencies="#sidebar_header" data-kt-scrollable-height="auto"
-            data-kt-scrollable-offset="0px" data-kt-scrollable-wrappers="#sidebar_content" id="sidebar_scrollable">
+    <div class="kt-sidebar-content flex min-h-0 grow flex-col overflow-hidden py-5 pe-2" id="sidebar_content">
+        <div class="kt-scrollable-y-hover grow shrink-0 ps-2 pe-1 lg:ps-5 lg:pe-3"
+            data-kt-scrollable="true"
+            data-kt-scrollable-state="true"
+            data-kt-scrollable-dependencies="#sidebar_header"
+            data-kt-scrollable-height="auto"
+            data-kt-scrollable-offset="0px"
+            data-kt-scrollable-wrappers="#sidebar_content"
+            id="sidebar_scrollable">
             <!-- Sidebar Menu -->
             <div class="kt-menu flex grow flex-col gap-1" data-kt-menu="true" data-kt-menu-accordion-expand-all="false"
                 id="sidebar_menu">
-                <div class="kt-menu-item pt-2.25 pb-px">
-                    <span
-                        class="kt-menu-heading pe-[10px] ps-[10px] text-xs font-medium uppercase text-muted-foreground">
-                        Menu
-                    </span>
-                </div>
-                <div class="kt-menu-item">
-                    <a class="kt-menu-link kt-menu-item-active:bg-accent/60 dark:menu-item-active:border-border kt-menu-item-active:rounded-lg hover:bg-accent/60 grow items-center gap-[10px] border border-transparent py-[6px] pe-[10px] ps-[10px] hover:rounded-lg"
-                        href="{{ route('dashboard.index') }}" wire:navigate tabindex="0">
-                        <span class="kt-menu-icon w-[20px] items-start text-muted-foreground">
-                            <i class="ki-filled ki-element-11 text-lg"></i>
+                @foreach ($sections as $section)
+                    <div class="kt-menu-item pt-2.25 pb-px">
+                        <span class="kt-menu-heading pe-[10px] ps-[10px] text-xs font-medium uppercase text-muted-foreground">
+                            {{ $section['heading'] }}
                         </span>
-                        <span
-                            class="kt-menu-title kt-menu-item-active:text-primary kt-menu-item-active:font-semibold kt-menu-link-hover:!text-primary text-sm font-medium text-foreground">
-                            Dashboard
-                        </span>
-                    </a>
-                </div>
+                    </div>
 
-                <div class="kt-menu-item pt-2.25 pb-px">
-                    <span class="kt-menu-heading pe-[10px] ps-[10px] text-xs font-medium uppercase text-muted-foreground">
-                        Website Desa
-                    </span>
-                </div>
-                <div class="kt-menu-item">
-                    <a class="kt-menu-link kt-menu-item-active:bg-accent/60 dark:menu-item-active:border-border kt-menu-item-active:rounded-lg hover:bg-accent/60 grow items-center gap-[10px] border border-transparent py-[6px] pe-[10px] ps-[10px] hover:rounded-lg"
-                        href="{{ route('desa.identitas.index') }}" wire:navigate tabindex="0">
-                        <span class="kt-menu-icon w-[20px] items-start text-muted-foreground">
-                            <i class="ki-filled ki-flag text-lg"></i>
-                        </span>
-                        <span
-                            class="kt-menu-title kt-menu-item-active:text-primary kt-menu-item-active:font-semibold kt-menu-link-hover:!text-primary text-sm font-medium text-foreground">
-                            Identitas Desa
-                        </span>
-                    </a>
-                </div>
-                <div class="kt-menu-item">
-                    <a class="kt-menu-link kt-menu-item-active:bg-accent/60 dark:menu-item-active:border-border kt-menu-item-active:rounded-lg hover:bg-accent/60 grow items-center gap-[10px] border border-transparent py-[6px] pe-[10px] ps-[10px] hover:rounded-lg"
-                        href="{{ route('desa.statistika.index') }}" wire:navigate tabindex="0">
-                        <span class="kt-menu-icon w-[20px] items-start text-muted-foreground">
-                            <i class="ki-filled ki-chart-line text-lg"></i>
-                        </span>
-                        <span
-                            class="kt-menu-title kt-menu-item-active:text-primary kt-menu-item-active:font-semibold kt-menu-link-hover:!text-primary text-sm font-medium text-foreground">
-                            Statistika Desa
-                        </span>
-                    </a>
-                </div>
-                <div class="kt-menu-item">
-                    <a class="kt-menu-link kt-menu-item-active:bg-accent/60 dark:menu-item-active:border-border kt-menu-item-active:rounded-lg hover:bg-accent/60 grow items-center gap-[10px] border border-transparent py-[6px] pe-[10px] ps-[10px] hover:rounded-lg"
-                        href="{{ route('desa.berita.index') }}" wire:navigate tabindex="0">
-                        <span class="kt-menu-icon w-[20px] items-start text-muted-foreground">
-                            <i class="ki-filled ki-book text-lg"></i>
-                        </span>
-                        <span
-                            class="kt-menu-title kt-menu-item-active:text-primary kt-menu-item-active:font-semibold kt-menu-link-hover:!text-primary text-sm font-medium text-foreground">
-                            Berita & Pengumuman
-                        </span>
-                    </a>
-                </div>
-                <div class="kt-menu-item">
-                    <a class="kt-menu-link kt-menu-item-active:bg-accent/60 dark:menu-item-active:border-border kt-menu-item-active:rounded-lg hover:bg-accent/60 grow items-center gap-[10px] border border-transparent py-[6px] pe-[10px] ps-[10px] hover:rounded-lg"
-                        href="{{ route('desa.umkm.index') }}" wire:navigate tabindex="0">
-                        <span class="kt-menu-icon w-[20px] items-start text-muted-foreground">
-                            <i class="ki-filled ki-shop text-lg"></i>
-                        </span>
-                        <span
-                            class="kt-menu-title kt-menu-item-active:text-primary kt-menu-item-active:font-semibold kt-menu-link-hover:!text-primary text-sm font-medium text-foreground">
-                            UMKM Desa
-                        </span>
-                    </a>
-                </div>
-                <div class="kt-menu-item">
-                    <a class="kt-menu-link kt-menu-item-active:bg-accent/60 dark:menu-item-active:border-border kt-menu-item-active:rounded-lg hover:bg-accent/60 grow items-center gap-[10px] border border-transparent py-[6px] pe-[10px] ps-[10px] hover:rounded-lg"
-                        href="{{ route('desa.layanan.index') }}" wire:navigate tabindex="0">
-                        <span class="kt-menu-icon w-[20px] items-start text-muted-foreground">
-                            <i class="ki-filled ki-clipboard text-lg"></i>
-                        </span>
-                        <span
-                            class="kt-menu-title kt-menu-item-active:text-primary kt-menu-item-active:font-semibold kt-menu-link-hover:!text-primary text-sm font-medium text-foreground">
-                            Layanan Desa
-                        </span>
-                    </a>
-                </div>
-                <div class="kt-menu-item">
-                    <a class="kt-menu-link kt-menu-item-active:bg-accent/60 dark:menu-item-active:border-border kt-menu-item-active:rounded-lg hover:bg-accent/60 grow items-center gap-[10px] border border-transparent py-[6px] pe-[10px] ps-[10px] hover:rounded-lg"
-                        href="{{ route('desa.infografis.index') }}" wire:navigate tabindex="0">
-                        <span class="kt-menu-icon w-[20px] items-start text-muted-foreground">
-                            <i class="ki-filled ki-picture text-lg"></i>
-                        </span>
-                        <span
-                            class="kt-menu-title kt-menu-item-active:text-primary kt-menu-item-active:font-semibold kt-menu-link-hover:!text-primary text-sm font-medium text-foreground">
-                            Infografis
-                        </span>
-                    </a>
-                </div>
-                <div class="kt-menu-item">
-                    <a class="kt-menu-link kt-menu-item-active:bg-accent/60 dark:menu-item-active:border-border kt-menu-item-active:rounded-lg hover:bg-accent/60 grow items-center gap-[10px] border border-transparent py-[6px] pe-[10px] ps-[10px] hover:rounded-lg"
-                        href="{{ route('desa.dokumen.index') }}" wire:navigate tabindex="0">
-                        <span class="kt-menu-icon w-[20px] items-start text-muted-foreground">
-                            <i class="ki-filled ki-files text-lg"></i>
-                        </span>
-                        <span
-                            class="kt-menu-title kt-menu-item-active:text-primary kt-menu-item-active:font-semibold kt-menu-link-hover:!text-primary text-sm font-medium text-foreground">
-                            Dokumen Desa
-                        </span>
-                    </a>
-                </div>
-                <div class="kt-menu-item">
-                    <a class="kt-menu-link kt-menu-item-active:bg-accent/60 dark:menu-item-active:border-border kt-menu-item-active:rounded-lg hover:bg-accent/60 grow items-center gap-[10px] border border-transparent py-[6px] pe-[10px] ps-[10px] hover:rounded-lg"
-                        href="{{ route('desa.galeri.index') }}" wire:navigate tabindex="0">
-                        <span class="kt-menu-icon w-[20px] items-start text-muted-foreground">
-                            <i class="ki-filled ki-picture text-lg"></i>
-                        </span>
-                        <span
-                            class="kt-menu-title kt-menu-item-active:text-primary kt-menu-item-active:font-semibold kt-menu-link-hover:!text-primary text-sm font-medium text-foreground">
-                            Dokumentasi / Galeri
-                        </span>
-                    </a>
-                </div>
-                <div class="kt-menu-item">
-                    <a class="kt-menu-link kt-menu-item-active:bg-accent/60 dark:menu-item-active:border-border kt-menu-item-active:rounded-lg hover:bg-accent/60 grow items-center gap-[10px] border border-transparent py-[6px] pe-[10px] ps-[10px] hover:rounded-lg"
-                        href="{{ route('desa.aparatur.index') }}" wire:navigate tabindex="0">
-                        <span class="kt-menu-icon w-[20px] items-start text-muted-foreground">
-                            <i class="ki-filled ki-people text-lg"></i>
-                        </span>
-                        <span
-                            class="kt-menu-title kt-menu-item-active:text-primary kt-menu-item-active:font-semibold kt-menu-link-hover:!text-primary text-sm font-medium text-foreground">
-                            Aparatur Desa
-                        </span>
-                    </a>
-                </div>
+                    @foreach ($section['items'] as $item)
+                        <div @class(['kt-menu-item', 'active' => $this->isActive($item['active'])])>
+                            <a class="kt-menu-link kt-menu-item-active:bg-accent/60 dark:menu-item-active:border-border kt-menu-item-active:rounded-lg hover:bg-accent/60 grow items-center gap-[10px] border border-transparent py-[6px] pe-[10px] ps-[10px] hover:rounded-lg"
+                                href="{{ route($item['route']) }}" wire:navigate tabindex="0">
+                                <span class="kt-menu-icon w-[20px] items-start text-muted-foreground">
+                                    <i class="ki-filled {{ $item['icon'] }} text-lg"></i>
+                                </span>
+                                <span
+                                    class="kt-menu-title kt-menu-item-active:text-primary kt-menu-item-active:font-semibold kt-menu-link-hover:!text-primary text-sm font-medium text-foreground">
+                                    {{ $item['label'] }}
+                                </span>
+                            </a>
+                        </div>
+                    @endforeach
+                @endforeach
             </div>
             <!-- End of Sidebar Menu -->
         </div>

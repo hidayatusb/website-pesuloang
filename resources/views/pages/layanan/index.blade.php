@@ -3,7 +3,7 @@
 @section('title', 'Layanan Desa — ' . $identity->name)
 
 @section('content')
-<section class="py-20 lg:py-28">
+<section class="py-14 lg:py-16">
     <div class="mx-auto max-w-7xl px-4 lg:px-8">
         <div class="mb-10">
             <p class="mb-2 text-sm font-semibold uppercase tracking-wide text-desa-600">Pelayanan Publik</p>

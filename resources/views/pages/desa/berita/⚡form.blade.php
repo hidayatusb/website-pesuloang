@@ -164,7 +164,7 @@ new #[Layout('layouts::demo1.base')] class extends Component {
 
                     <div class="kt-form-item lg:col-span-2">
                         <label class="kt-form-label">Ringkasan</label>
-                        <textarea class="kt-input w-full min-h-[80px]" wire:model="excerpt" rows="2"
+                        <textarea class="kt-textarea w-full min-h-[80px]" wire:model="excerpt" rows="2"
                             placeholder="Ringkasan singkat untuk kartu berita"></textarea>
                         @error('excerpt') <div class="kt-form-message">{{ $message }}</div> @enderror
                     </div>
@@ -195,7 +195,7 @@ new #[Layout('layouts::demo1.base')] class extends Component {
                             @elseif ($this->previewUrl($current_image_path))
                                 <img src="{{ $this->previewUrl($current_image_path) }}" alt="Sampul" class="max-h-48 w-full max-w-md rounded-lg object-cover" />
                             @endif
-                            <input type="file" wire:model="image" accept="image/*" class="text-sm" />
+                            <input type="file" wire:model="image" accept="image/*" class="text-sm kt-input" />
                             <p class="text-xs text-muted-foreground">PNG/JPG, maks. 5MB.</p>
                         </div>
                         @error('image') <div class="kt-form-message">{{ $message }}</div> @enderror

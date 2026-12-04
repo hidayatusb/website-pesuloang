@@ -7,6 +7,7 @@
     $isStatistika = request()->routeIs('statistika.*');
     $isUmkm = request()->routeIs('umkm.*');
     $isLayanan = request()->routeIs('layanan.*');
+    $isPersuratan = request()->routeIs('persuratan.*');
     $isInfografis = request()->routeIs('infografis.*');
     $isDokumen = request()->routeIs('dokumen.*');
     $isGaleri = request()->routeIs('galeri.*');
@@ -42,6 +43,10 @@
             <a href="{{ route('layanan.index') }}"
                 class="text-sm font-medium transition {{ $isLayanan ? 'border-b-2 border-desa-600 pb-0.5 text-desa-600' : 'text-gray-600 hover:text-desa-600' }}">
                 Layanan
+            </a>
+            <a href="{{ route('persuratan.index') }}"
+                class="text-sm font-medium transition {{ $isPersuratan ? 'border-b-2 border-desa-600 pb-0.5 text-desa-600' : 'text-gray-600 hover:text-desa-600' }}">
+                Persuratan
             </a>
             <a href="{{ route('infografis.index') }}"
                 class="text-sm font-medium transition {{ $isInfografis ? 'border-b-2 border-desa-600 pb-0.5 text-desa-600' : 'text-gray-600 hover:text-desa-600' }}">
@@ -92,6 +97,10 @@
             <a href="{{ route('layanan.index') }}"
                 class="rounded-lg px-3 py-2 text-sm {{ $isLayanan ? 'bg-desa-50 font-medium text-desa-600' : 'text-gray-600 hover:bg-gray-50' }}">
                 Layanan
+            </a>
+            <a href="{{ route('persuratan.index') }}"
+                class="rounded-lg px-3 py-2 text-sm {{ $isPersuratan ? 'bg-desa-50 font-medium text-desa-600' : 'text-gray-600 hover:bg-gray-50' }}">
+                Persuratan
             </a>
             <a href="{{ route('infografis.index') }}"
                 class="rounded-lg px-3 py-2 text-sm {{ $isInfografis ? 'bg-desa-50 font-medium text-desa-600' : 'text-gray-600 hover:bg-gray-50' }}">

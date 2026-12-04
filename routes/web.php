@@ -8,10 +8,14 @@ use App\Http\Controllers\Admin\VillageDocumentController;
 use App\Http\Controllers\Admin\VillageInfographicController;
 use App\Http\Controllers\Admin\VillageGalleryController;
 use App\Http\Controllers\Admin\VillageOfficialController;
+use App\Http\Controllers\Admin\LetterTemplateController;
+use App\Http\Controllers\Admin\IncomingLetterController;
+use App\Http\Controllers\Admin\OutgoingLetterController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InfographicController;
+use App\Http\Controllers\PersuratanController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\StatisticController;
@@ -32,6 +36,11 @@ Route::get('/infografis', [InfographicController::class, 'index'])->name('infogr
 Route::get('/dokumen', [DocumentController::class, 'index'])->name('dokumen.index');
 Route::get('/galeri', [GalleryController::class, 'index'])->name('galeri.index');
 Route::get('/layanan/{slug}', [ServiceController::class, 'show'])->name('layanan.show');
+Route::get('/persuratan', [PersuratanController::class, 'index'])->name('persuratan.index');
+Route::get('/persuratan/lacak', [PersuratanController::class, 'track'])->name('persuratan.track');
+Route::get('/persuratan/lacak/{code}', [PersuratanController::class, 'track'])->name('persuratan.track.show');
+Route::get('/persuratan/{code}', [PersuratanController::class, 'show'])->name('persuratan.show');
+Route::post('/persuratan/{code}', [PersuratanController::class, 'store'])->name('persuratan.store');
 
 Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', DashboardIndex::class)->name('dashboard.index');
@@ -72,6 +81,24 @@ Route::middleware(['auth'])->group(function () {
     Route::livewire('/dashboard/desa/aparatur/{official}/edit', 'pages::desa.aparatur.form')->name('desa.aparatur.edit');
     Route::patch('/dashboard/desa/aparatur/{official}/toggle', [VillageOfficialController::class, 'toggle'])->name('desa.aparatur.toggle');
     Route::delete('/dashboard/desa/aparatur/{official}', [VillageOfficialController::class, 'destroy'])->name('desa.aparatur.destroy');
+
+    Route::livewire('/dashboard/persuratan/permohonan', 'pages::persuratan.permohonan.index')->name('persuratan.permohonan.index');
+    Route::livewire('/dashboard/persuratan/surat-masuk', 'pages::persuratan.masuk.index')->name('persuratan.masuk.index');
+    Route::livewire('/dashboard/persuratan/surat-masuk/tambah', 'pages::persuratan.masuk.form')->name('persuratan.masuk.create');
+    Route::livewire('/dashboard/persuratan/surat-masuk/{letter}/edit', 'pages::persuratan.masuk.form')->name('persuratan.masuk.edit');
+    Route::get('/dashboard/persuratan/surat-masuk/{letter}/unduh', [IncomingLetterController::class, 'download'])->name('persuratan.masuk.download');
+    Route::delete('/dashboard/persuratan/surat-masuk/{letter}', [IncomingLetterController::class, 'destroy'])->name('persuratan.masuk.destroy');
+    Route::livewire('/dashboard/persuratan/surat-keluar', 'pages::persuratan.keluar.index')->name('persuratan.keluar.index');
+    Route::livewire('/dashboard/persuratan/surat-keluar/tambah', 'pages::persuratan.keluar.form')->name('persuratan.keluar.create');
+    Route::livewire('/dashboard/persuratan/surat-keluar/{letter}/edit', 'pages::persuratan.keluar.form')->name('persuratan.keluar.edit');
+    Route::get('/dashboard/persuratan/surat-keluar/{letter}/unduh', [OutgoingLetterController::class, 'download'])->name('persuratan.keluar.download');
+    Route::delete('/dashboard/persuratan/surat-keluar/{letter}', [OutgoingLetterController::class, 'destroy'])->name('persuratan.keluar.destroy');
+    Route::livewire('/dashboard/persuratan/template', 'pages::persuratan.template.index')->name('persuratan.template.index');
+    Route::livewire('/dashboard/persuratan/template/tambah', 'pages::persuratan.template.form')->name('persuratan.template.create');
+    Route::livewire('/dashboard/persuratan/template/{template}/edit', 'pages::persuratan.template.form')->name('persuratan.template.edit');
+    Route::get('/dashboard/persuratan/template/{template}/unduh', [LetterTemplateController::class, 'download'])->name('persuratan.template.download');
+    Route::patch('/dashboard/persuratan/template/{template}/toggle', [LetterTemplateController::class, 'toggle'])->name('persuratan.template.toggle');
+    Route::delete('/dashboard/persuratan/template/{template}', [LetterTemplateController::class, 'destroy'])->name('persuratan.template.destroy');
 });
 
 Route::middleware(['guest'])->group(function () {

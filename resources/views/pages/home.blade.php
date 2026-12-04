@@ -8,7 +8,7 @@
         <img src="{{ $identity->heroImageUrl() }}" alt="Pemandangan {{ $identity->name }}"
             class="absolute inset-0 size-full object-cover" />
         <div class="absolute inset-0 bg-gradient-to-r from-white/95 via-white/70 to-transparent"></div>
-        <div class="relative mx-auto flex max-w-7xl items-center px-4 py-20 lg:px-8 lg:py-28">
+        <div class="relative mx-auto flex max-w-7xl items-center px-4 py-14 lg:px-8 lg:py-16">
             <div class="max-w-xl">
                 <p class="mb-3 text-sm font-semibold uppercase tracking-wide text-desa-600">{{ $identity->welcome_text }}</p>
                 <h1 class="mb-4 text-4xl font-bold leading-tight text-gray-900 lg:text-5xl">{{ $identity->name }}</h1>
@@ -65,7 +65,7 @@
     </section>
 
     {{-- Tentang Kami --}}
-    <section id="profil" class="mx-auto max-w-7xl px-4 py-20 lg:px-8 lg:py-28">
+    <section id="profil" class="mx-auto max-w-7xl px-4 py-14 lg:px-8 lg:py-16">
         <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <div>
                 <p class="mb-3 text-sm font-semibold uppercase tracking-wide text-desa-600">{{ $identity->about_label }}</p>
@@ -90,7 +90,7 @@
 
     {{-- Aparatur Desa --}}
     @if ($officials->isNotEmpty())
-        <section id="aparatur" class="bg-desa-900 py-20 lg:py-28">
+        <section id="aparatur" class="bg-desa-900 py-14 lg:py-16">
             <div class="mx-auto max-w-7xl px-4 lg:px-8">
                 <div class="mb-12 text-center">
                     <p class="mb-2 text-sm font-semibold uppercase tracking-wide text-desa-300">Pemerintahan Desa</p>
@@ -121,7 +121,7 @@
     @endif
 
     {{-- Informasi Terkini --}}
-    <section id="informasi" class="bg-gray-50 mt-10">
+    <section id="informasi" class="bg-gray-50 py-14 lg:py-16">
         <div class="mx-auto max-w-7xl px-4 lg:px-8">
             <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
                 <div>
@@ -170,7 +170,7 @@
     </section>
 
     {{-- UMKM Desa --}}
-    <section id="umkm" class="mx-auto max-w-7xl px-4 py-20 lg:px-8 ">
+    <section id="umkm" class="mx-auto max-w-7xl px-4 py-14 lg:px-8 lg:py-16">
         <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
             <div>
                 <p class="mb-2 text-sm font-semibold uppercase tracking-wide text-desa-600">Ekonomi Desa</p>
@@ -210,8 +210,64 @@
         </div>
     </section>
 
+    {{-- Persuratan Desa --}}
+    <section id="persuratan" class="bg-desa-50/60 py-14 lg:py-16">
+        <div class="mx-auto max-w-7xl px-4 lg:px-8">
+            <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+                <div>
+                    <p class="mb-2 text-sm font-semibold uppercase tracking-wide text-desa-600">Administrasi Desa</p>
+                    <h2 class="text-2xl font-bold text-gray-900 lg:text-3xl">Persuratan Online</h2>
+                    <p class="mt-2 max-w-2xl text-sm text-gray-600">
+                        Ajukan surat keterangan dan dokumen desa tanpa antre. Pantau status dengan nomor HP.
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                    <a href="{{ route('persuratan.track') }}"
+                        class="inline-flex items-center gap-2 text-sm font-semibold text-desa-700 transition hover:text-desa-800">
+                        Cek status (No. HP)
+                        <i class="ki-filled ki-magnifier text-xs"></i>
+                    </a>
+                    <a href="{{ route('persuratan.index') }}"
+                        class="inline-flex items-center gap-2 text-sm font-semibold text-desa-600 transition hover:text-desa-700">
+                        Lihat semua surat
+                        <i class="ki-filled ki-arrow-right text-xs"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                @forelse ($letterTemplates as $template)
+                    <a href="{{ route('persuratan.show', $template->code) }}"
+                        class="rounded-2xl border border-white bg-white p-6 shadow-sm transition hover:border-desa-200 hover:shadow-md">
+                        <div class="mb-4 flex size-12 items-center justify-center rounded-xl bg-desa-50 text-desa-600">
+                            <i class="ki-filled {{ $template->categoryIcon() }} text-lg"></i>
+                        </div>
+                        <p class="mb-2 text-xs font-bold uppercase tracking-wide text-desa-600">{{ $template->categoryLabel() }}</p>
+                        <h3 class="mb-2 flex items-center gap-1 text-base font-bold text-gray-900">
+                            {{ $template->name }}
+                            <i class="ki-filled ki-arrow-right text-xs text-desa-500"></i>
+                        </h3>
+                        <p class="text-sm text-gray-500">Kode {{ $template->code }}</p>
+                    </a>
+                @empty
+                    <div class="col-span-full rounded-2xl bg-white p-10 text-center text-gray-500">
+                        Belum ada template surat yang dibuka untuk pengajuan online.
+                    </div>
+                @endforelse
+            </div>
+
+            <div class="mt-8">
+                <a href="{{ route('persuratan.index') }}"
+                    class="inline-flex items-center gap-2 rounded-lg bg-desa-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-desa-700">
+                    Ajukan Surat Sekarang
+                    <i class="ki-filled ki-arrow-right text-xs"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
     {{-- Layanan Desa --}}
-    <section id="layanan" class="mx-auto max-w-7xl px-4 lg:px-8 mb-10">
+    <section id="layanan" class="mx-auto max-w-7xl px-4 lg:px-8 mb-10 py-14 lg:py-16">
         <p class="mb-2 text-center text-sm font-semibold uppercase tracking-wide text-desa-600 lg:text-left">Layanan Desa</p>
         <h2 class="mb-10 text-center text-2xl font-bold text-gray-900 lg:text-left lg:text-3xl">Layanan Publik {{ $identity->name }}</h2>
 
