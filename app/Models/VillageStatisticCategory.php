@@ -185,7 +185,7 @@ class VillageStatisticCategory extends Model
                 ->orderBy('sort_order')
                 ->first();
 
-            return $category?->activeItems ?? collect();
+            return $category?->activeItems ?? new Collection;
         });
     }
 
