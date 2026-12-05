@@ -1,4 +1,5 @@
-<title>Desa Pesuloang</title>
+@php($identity = $identity ?? \App\Models\VillageIdentity::current())
+<title>{{ trim($__env->yieldContent('title')) ?: ($identity->name.' — Panel Admin') }}</title>
 <meta charset="utf-8" />
 <meta content="follow, index" name="robots" />
 <link href="{{ url(request()->path()) }}" rel="canonical" />

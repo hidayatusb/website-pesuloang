@@ -6,13 +6,13 @@
         <div class="kt-sidebar-logo min-w-0">
             <a class="dark:hidden" href="{{ route('dashboard.index') }}" wire:navigate>
                 <img class="default-logo min-h-[22px] max-w-none"
-                    src="{{ asset('assets/media/app/desa-pesuloang.png') }}" width="200" />
-                <img class="small-logo min-h-[22px] max-w-none" src="{{ asset('assets/media/app/mini-logo-majene.png') }}" width="29"  />
+                    src="{{ asset('assets/media/app/desa-pesuloang.png') }}" width="200" alt="Portal Desa" />
+                <img class="small-logo min-h-[22px] max-w-none" src="{{ asset('assets/media/app/mini-logo-desa.png') }}" width="29" alt="PD" />
             </a>
             <a class="hidden dark:block" href="{{ route('dashboard.index') }}" wire:navigate>
                 <img class="default-logo min-h-[22px] max-w-none"
-                    src="{{ asset('assets/media/app/desa-pesuloang-dark.png') }}" width="200"  />
-                    <img class="small-logo min-h-[22px] max-w-none" src="{{ asset('assets/media/app/mini-logo-majene.png') }}" width="200"  />
+                    src="{{ asset('assets/media/app/desa-pesuloang-dark.png') }}" width="200" alt="Portal Desa" />
+                <img class="small-logo min-h-[22px] max-w-none" src="{{ asset('assets/media/app/mini-logo-desa-dark.png') }}" width="29" alt="PD" />
             </a>
         </div>
         <button

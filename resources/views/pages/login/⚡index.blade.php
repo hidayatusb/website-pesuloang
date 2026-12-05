@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\VillageIdentity;
 use Livewire\Component;
 use Livewire\Attributes\Layout;
 use Illuminate\Support\Facades\Auth;
@@ -13,6 +14,13 @@ new #[Layout('layouts::login')] class extends Component {
     public $password = '';
 
     public $remember = false;
+
+    public function with(): array
+    {
+        return [
+            'identity' => VillageIdentity::current(),
+        ];
+    }
 
     public function messages(): array
     {
@@ -49,7 +57,7 @@ new #[Layout('layouts::login')] class extends Component {
                 Masuk Admin
             </h3>
             <p class="text-sm text-secondary-foreground">
-                Panel Admin Website Desa Pesuloang
+                Panel Admin Website {{ $identity->name }}
             </p>
         </div>
 
@@ -62,7 +70,7 @@ new #[Layout('layouts::login')] class extends Component {
         <div class="kt-form-item">
             <label class="kt-form-label" for="email">Email</label>
             <div class="kt-input">
-                <input id="email" type="email" class="kt-input" placeholder="admin@desapesuloang.com"
+                <input id="email" type="email" class="kt-input" placeholder="admin@contoh.com"
                     wire:model="email" autocomplete="email" />
             </div>
             @error('email')
