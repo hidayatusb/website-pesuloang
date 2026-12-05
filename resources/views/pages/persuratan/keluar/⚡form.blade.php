@@ -529,8 +529,8 @@ new #[Layout('layouts::demo1.base')] class extends Component {
                     @endphp
 
                     @foreach ([
-                        ['title' => 'Isian User / Pemohon', 'fields' => $userFields, 'hint' => 'Field yang biasanya diisi pemohon.'],
-                        ['title' => 'Isian Admin', 'fields' => $adminFields, 'hint' => 'Field yang diisi petugas/admin.'],
+                        ['title' => 'Isian User / Pemohon', 'fields' => $userFields, 'hint' => 'Field yang bisa diisi oleh pemohon.'],
+                        ['title' => 'Isian Admin', 'fields' => $adminFields, 'hint' => 'Field yang bisa diisi oleh petugas/admin.'],
                     ] as $section)
                         @continue($section['fields']->isEmpty())
                         <div class="kt-card">

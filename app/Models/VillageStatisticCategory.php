@@ -177,7 +177,7 @@ class VillageStatisticCategory extends Model
 
     public static function homeHighlights(): Collection
     {
-        return Cache::remember('village_statistic_home', 3600, function () {
+        $items = Cache::remember('village_statistic_home', 3600, function () {
             $category = static::query()
                 ->active()
                 ->where('show_on_home', true)
@@ -187,6 +187,10 @@ class VillageStatisticCategory extends Model
 
             return $category?->activeItems ?? new Collection;
         });
+
+        return $items instanceof Collection
+            ? $items
+            : new Collection($items);
     }
 
     public static function clearCache(): void
