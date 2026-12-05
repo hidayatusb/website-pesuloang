@@ -7,8 +7,8 @@ use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Validate;
 
 new #[Layout('layouts::login')] class extends Component {
-    #[Validate('required|email')]
-    public $email = '';
+    #[Validate('required|string|min:3|max:50')]
+    public $username = '';
 
     #[Validate('required')]
     public $password = '';
@@ -25,8 +25,8 @@ new #[Layout('layouts::login')] class extends Component {
     public function messages(): array
     {
         return [
-            'email.required' => 'Email wajib diisi.',
-            'email.email' => 'Format email tidak valid.',
+            'username.required' => 'Username wajib diisi.',
+            'username.min' => 'Username minimal 3 karakter.',
             'password.required' => 'Password wajib diisi.',
         ];
     }
@@ -36,7 +36,7 @@ new #[Layout('layouts::login')] class extends Component {
         $this->validate();
 
         if (Auth::attempt(
-            ['email' => $this->email, 'password' => $this->password],
+            ['username' => $this->username, 'password' => $this->password],
             $this->remember
         )) {
             session()->regenerate();
@@ -45,7 +45,7 @@ new #[Layout('layouts::login')] class extends Component {
             return redirect()->intended(route('dashboard.index'));
         }
 
-        session()->flash('error', 'Email atau password salah.');
+        session()->flash('error', 'Username atau password salah.');
     }
 };
 ?>
@@ -68,12 +68,12 @@ new #[Layout('layouts::login')] class extends Component {
         @endif
 
         <div class="kt-form-item">
-            <label class="kt-form-label" for="email">Email</label>
+            <label class="kt-form-label" for="username">Username</label>
             <div class="kt-input">
-                <input id="email" type="email" class="kt-input" placeholder="admin@contoh.com"
-                    wire:model="email" autocomplete="email" />
+                <input id="username" type="text" class="kt-input" placeholder="admin"
+                    wire:model="username" autocomplete="username" />
             </div>
-            @error('email')
+            @error('username')
                 <div class="kt-form-message">{{ $message }}</div>
             @enderror
         </div>

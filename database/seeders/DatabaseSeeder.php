@@ -14,6 +14,7 @@ class DatabaseSeeder extends Seeder
     {
         User::factory()->create([
             'name' => 'Administrator',
+            'username' => 'admin',
             'email' => 'admin@desapesuloang.com',
             'password' => 'password',
         ]);

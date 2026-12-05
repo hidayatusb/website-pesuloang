@@ -20,6 +20,7 @@ class AuthTest extends TestCase
     public function test_authenticated_user_can_access_dashboard(): void
     {
         $user = User::factory()->create([
+            'username' => 'admin',
             'email' => 'admin@desasukamaju.go.id',
             'password' => 'password',
         ]);
@@ -46,5 +47,7 @@ class AuthTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertSee('Masuk Admin');
+        $response->assertSee('Username');
+        $response->assertDontSee('type="email"', false);
     }
 }
